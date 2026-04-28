@@ -1,0 +1,16 @@
+{
+  "name": "yt-downloader",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "setup": "echo 'Run setup.bat on Windows to install Node.js and dependencies'",
+    "install:all": "npm install && npm install --prefix client && npm install --prefix server",
+    "yt": "concurrently \"npm run dev --prefix client -- --logLevel silent\" \"npm run dev --prefix server\"",
+    "build:client": "npm run build --prefix client",
+    "start": "npm run start --prefix server",
+    "prod": "npm run build:client && npm run start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
